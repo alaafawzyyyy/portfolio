@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
+
+:root {
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f3f3f5;
+  --text-primary: #0a0a0f;
+  --text-secondary: #4a4a5a;
+  --text-muted: #9898a8;
+  --border: rgba(0, 0, 0, 0.08);
+  --accent: #2c6e10;
+  --accent-dim: #3a8f18;
+  --accent-glow: rgba(44, 110, 16, 0.1);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0a0f;
+  --bg-elevated: #111118;
+  --bg-surface: #18181f;
+  --text-primary: #f0f0f5;
+  --text-secondary: #9898a8;
+  --text-muted: #4a4a5a;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #e8ff47;
+  --accent-dim: #c4d93a;
+  --accent-glow: rgba(232, 255, 71, 0.12);
+
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f3f3f5;
+  --text-primary: #0a0a0f;
+  --text-secondary: #4a4a5a;
+  --text-muted: #9898a8;
+  --border: rgba(0, 0, 0, 0.08);
+  --accent: #2c6e10;
+  --accent-dim: #3a8f18;
+  --accent-glow: rgba(44, 110, 16, 0.1);
+
+  color-scheme: light;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--accent);
+  color: #0a0a0f;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ─── Custom Utilities ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--text-primary) 0%,
+      var(--text-secondary) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .accent-text {
+    color: var(--accent);
+  }
+
+  .surface {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+
+  .surface-elevated {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+  }
+
+  .text-primary-color {
+    color: var(--text-primary);
+  }
+
+  .text-secondary-color {
+    color: var(--text-secondary);
+  }
+
+  .text-muted-color {
+    color: var(--text-muted);
+  }
+
+  .border-color {
+    border-color: var(--border);
+  }
+}
+
+/* ─── Noise Texture Overlay ─────────────────────────────────────────────────── */
+
+.noise-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ─── Focus Styles ──────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Smooth Page Transitions ───────────────────────────────────────────────── */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.4s ease forwards;
+}
